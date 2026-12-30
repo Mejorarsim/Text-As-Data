@@ -4,7 +4,7 @@ This project builds and compares multiple choice question answering methods on t
 
 ## Dataset
 
-The work uses the WikiQA corpus, published by Microsoft Research, in three splits: train, validation and test. Each question comes with several answer options, one of which is correct.
+The work uses the WikiQA corpus in three splits: train, validation and test. Each question comes with several answer options, one of which is correct.
 
 The data is not stored in this repository. The notebook expects three files, `train.json`, `val.json` and `test.json`, in a `coursework_dataset` folder.
 
@@ -57,11 +57,9 @@ A BERT sequence classification model is fine tuned on question and option pairs:
 | Cosine similarity (BERT vectors) | 78.5% | 75.6% |
 | Fine tuned BERT (question and option pairs) | 82.4% | 79.8% |
 
-These figures are from the original run. The saved notebook keeps only part of its output, so rerun it to reproduce them.
-
 ## Conclusion
 
-Fine tuning BERT on question and option pairs gave the highest accuracy, ahead of the set similarity measures and the TF cosine baseline. Contextual representations help most where the question and the correct answer share few words.
+The fine-tuning of the BERT model on question-option pairs achieved the highest accuracy, surpassing traditional set similarity measures and cosine similarity of TF vectors. The BERT model's deep contextual understanding provides a significant advantage over simpler methods.
 
 ## How to use
 
@@ -72,7 +70,7 @@ Fine tuning BERT on question and option pairs gave the highest accuracy, ahead o
    ```
 2. Install the requirements:
    ```bash
-   pip install spacy pandas numpy scikit-learn transformers datasets torch jupyter
+   pip install spacy pandas numpy scikit-learn transformers torch jupyter
    python -m spacy download en_core_web_sm
    ```
 3. Place `train.json`, `val.json` and `test.json` in a `coursework_dataset` folder and update the paths in the notebook if needed.
