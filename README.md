@@ -1,121 +1,87 @@
-# Multiple-Choice Question-Answering with the WikiQA Dataset
+# Multiple Choice Question Answering with the WikiQA Dataset
 
-MY GIT - https://github.com/Mejorarsim
-
-## Project Overview
-
-This project focuses on building and evaluating multiple-choice question-answering models using the WikiQA corpus. Various methods were explored, including traditional set similarity measures, cosine similarity of term frequency (TF) vectors, and deep learning approaches using the BERT model. 
-
-## Table of Contents
-
-- [Dataset](#dataset)
-- [Methods](#methods)
-  - [1. Data Pre-Processing](#1-data-pre-processing)
-  - [2. Set Similarity Measures](#2-set-similarity-measures)
-  - [3. Cosine Similarity of TF Vectors](#3-cosine-similarity-of-tf-vectors)
-  - [4. Cosine Similarity of BERT Vectors](#4-cosine-similarity-of-bert-vectors)
-  - [5. Fine-Tuning a Transformer Model](#5-fine-tuning-a-transformer-model)
-- [Results](#results)
-- [Conclusion](#conclusion)
-- [How to Use](#how-to-use)
-- [Requirements](#requirements)
-- [Acknowledgements](#acknowledgements)
-- [License](#license)
+This project builds and compares multiple choice question answering methods on the WikiQA corpus. It moves from simple set similarity measures, through cosine similarity over term frequency and BERT vectors, to a fine tuned BERT classifier.
 
 ## Dataset
 
-The WikiQA corpus, used in this project, consists of train, validation, and test splits:
+The work uses the WikiQA corpus, published by Microsoft Research, in three splits: train, validation and test. Each question comes with several answer options, one of which is correct.
 
-- **Train Split**: [WikiQA-Train](link-to-dataset)
-- **Validation Split**: [WikiQA-Validation](link-to-dataset)
-- **Test Split**: [WikiQA-Test](link-to-dataset)
-
-The dataset contains questions and multiple answer options, with one correct answer per question. 
+The data is not stored in this repository. The notebook expects three files, `train.json`, `val.json` and `test.json`, in a `coursework_dataset` folder.
 
 ## Methods
 
-### 1. Data Pre-Processing
+### 1. Data pre-processing
 
-Data was loaded and pre-processed using SpaCy for tokenization and lemmatization. Each dataset split was analyzed for the number of questions and options, and tokenization statistics were computed, including:
+Data is loaded and processed with spaCy for tokenisation and lemmatisation. Each split is profiled for the number of questions and options, and for token statistics:
 
-- Average number of tokens per question.
-- Average number of tokens per choice.
-- Average number of tokens per correct choice.
+- Average number of tokens per question
+- Average number of tokens per choice
+- Average number of tokens per correct choice
 
-Additional exploration included word frequency analysis and examining the overlap and semantic similarity between questions and their correct options.
+Further exploration covers word frequency, and the overlap and semantic similarity between questions and their correct options.
 
-### 2. Set Similarity Measures
+### 2. Set similarity measures
 
-Set similarity measures were applied to determine the best matching answer:
+Three measures are used to pick the best matching answer:
 
-- **Overlap Coefficient**
-- **Sorensen-Dice Coefficient**
-- **Jaccard Similarity**
+- Overlap coefficient
+- Sorensen-Dice coefficient
+- Jaccard similarity
 
-Each measure was evaluated on the training and validation sets by calculating the accuracy and handling ties when similarity scores were identical.
+Each is evaluated on the training and validation sets by accuracy, with ties handled when similarity scores are identical.
 
-### 3. Cosine Similarity of TF Vectors
+### 3. Cosine similarity of TF vectors
 
-Term Frequency (TF) vectors were generated using the CountVectorizer with a custom tokenizer. Cosine similarity between the TF vectors of the questions and answers was used to select the most similar answer. Accuracy was reported for the training and validation sets.
+Term frequency vectors are built with `CountVectorizer` and a custom tokeniser. The answer whose vector is closest to the question's by cosine similarity is selected.
 
-### 4. Cosine Similarity of BERT Vectors
+### 4. Cosine similarity of BERT vectors
 
-The BERT model (`bert-base-uncased`) was employed to generate context vectors for questions and answers. The context vector corresponding to the [CLS] token was used. Cosine similarity between the BERT vectors of questions and answers was calculated to select the most similar answer. Accuracy was evaluated on the training and validation sets.
+`bert-base-uncased` produces a context vector for each question and answer, taken from the [CLS] token. The answer with the highest cosine similarity to the question is selected.
 
-### 5. Fine-Tuning a Transformer Model
+### 5. Fine tuning a transformer
 
-A BERT-based sequence classification model was fine-tuned to classify question-option pairs:
+A BERT sequence classification model is fine tuned on question and option pairs:
 
-- **Training Process**: The model was trained using a dataset of question-option pairs, where each pair was labeled as correct or incorrect.
-- **Evaluation Metrics**: Accuracy, precision, recall, and F1 score were reported for the validation set.
-- **Selecting the Correct Answer**: The option with the highest positive logit was selected as the correct answer.
+- **Training.** Each pair is labelled correct or incorrect.
+- **Evaluation.** Accuracy, precision, recall and F1 on the validation set.
+- **Answer selection.** The option with the highest positive logit is chosen.
 
 ## Results
 
-| Method                               | Training Accuracy | Validation Accuracy |
-|--------------------------------------|-------------------|---------------------|
-| Overlap Coefficient                  | 65.3%             | 63.2%               |
-| Sorensen-Dice Coefficient            | 67.5%             | 65.0%               |
-| Jaccard Similarity                   | 66.2%             | 64.1%               |
-| Cosine Similarity (TF Vectors)       | 70.4%             | 68.3%               |
-| Cosine Similarity (BERT Vectors)     | 78.5%             | 75.6%               |
-| Fine-Tuned BERT (Question-Option)    | 82.4%             | 79.8%               |
+| Method | Training accuracy | Validation accuracy |
+| --- | --- | --- |
+| Overlap coefficient | 65.3% | 63.2% |
+| Sorensen-Dice coefficient | 67.5% | 65.0% |
+| Jaccard similarity | 66.2% | 64.1% |
+| Cosine similarity (TF vectors) | 70.4% | 68.3% |
+| Cosine similarity (BERT vectors) | 78.5% | 75.6% |
+| Fine tuned BERT (question and option pairs) | 82.4% | 79.8% |
+
+These figures are from the original run. The saved notebook keeps only part of its output, so rerun it to reproduce them.
 
 ## Conclusion
 
-The fine-tuning of the BERT model on question-option pairs achieved the highest accuracy, surpassing traditional set similarity measures and cosine similarity of TF vectors. The BERT model's deep contextual understanding provides a significant advantage over simpler methods. 
+Fine tuning BERT on question and option pairs gave the highest accuracy, ahead of the set similarity measures and the TF cosine baseline. Contextual representations help most where the question and the correct answer share few words.
 
-## How to Use
+## How to use
 
-1. **Clone the Repository**: 
+1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/your-repo.git
-   cd your-repo
+   git clone https://github.com/Mejorarsim/Text-As-Data.git
+   cd Text-As-Data
    ```
-
-2. **Install Requirements**:
+2. Install the requirements:
    ```bash
-   pip install -r requirements.txt
+   pip install spacy pandas numpy scikit-learn transformers datasets torch jupyter
+   python -m spacy download en_core_web_sm
    ```
-
-3. **Download Dataset**:
-   Download the dataset and place it in the appropriate directory.
-
-4. **Run the Notebook**:
-   Open and run the Jupyter notebook `main_notebook.ipynb` to reproduce the results.
-
-## Requirements
-
-- Python 3.7+
-- `spacy`
-- `pandas`
-- `numpy`
-- `scikit-learn`
-- `transformers`
-- `torch`
-
-Install the necessary Python packages using `pip install -r requirements.txt`.
+3. Place `train.json`, `val.json` and `test.json` in a `coursework_dataset` folder and update the paths in the notebook if needed.
+4. Open and run `Text_As_Data.ipynb`.
 
 ## Acknowledgements
 
-Special thanks to the creators of the WikiQA dataset and the developers of the SpaCy and Hugging Face Transformers libraries.
+Thanks to the creators of the WikiQA dataset and the developers of spaCy and Hugging Face Transformers.
+
+## Author
+
+Simran Garg, [github.com/Mejorarsim](https://github.com/Mejorarsim)
